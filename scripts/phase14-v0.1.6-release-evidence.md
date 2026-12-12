@@ -21,4 +21,7 @@
 ## 远端验收
 
 - Push 前：`origin/main` 为 `d99e88b`；Dependabot #45、#46、#47 尚未关闭，均涉及本次修复的 minimatch 或 cross-spawn。Code scanning 和 Secret scanning 各 0 条开放告警。
-- 待版本提交的 Quality、CodeQL、告警复核及 Release 资产核验。
+- 已普通 fast-forward Push 到 `origin/main`。版本提交 `b57bf4b1f40164fcb00e67c4229ff556f9226da7`；[Quality](https://github.com/CC667-space/GitHelper-CN/actions/runs/48978812975) 的 verify 和 [CodeQL](https://github.com/CC667-space/GitHelper-CN/actions/runs/48978812777) 的 actions、javascript-typescript 均为 success，三个检查任务均无 annotations。两项 CodeQL 分析结果数均为 0。
+- Dependabot #45、#46、#47 在推送后均由 GitHub 自动标记为 fixed；发布前后复核 Dependabot、Code scanning、Secret scanning 均为 0 条开放告警。
+- 注释 tag `v0.1.6` 对象 `f34505e75802611db32f85f31af95619d1327ca4` 解引用到上述版本提交。GitHub Release [v0.1.6](https://github.com/CC667-space/GitHelper-CN/releases/tag/v0.1.6)（ID `479491507`）于 2026-12-12 21:20:33（UTC+8）正式发布，为 latest，非草稿、非预发布。
+- 草稿与发布后两次核验：仅有上述两项上传资产，大小及远端 digest 与本地一致。另从公开下载链接匿名回读，两项均为 HTTP 200，重新计算 SHA-256 均匹配。

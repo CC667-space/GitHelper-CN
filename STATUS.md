@@ -6,7 +6,7 @@
 
 ## 当前阶段
 
-**Phase 14 — `v0.1.6` 已获发布授权（D-085），准备远端验收。Chrome Web Store 继续暂停。**
+**Phase 14 — GitHub Release `v0.1.6` 已公开发布并完成远端验收（D-085）。Chrome Web Store 继续暂停。**
 
 ## 已完成
 
@@ -408,9 +408,13 @@
 
 - [x] **Phase 14 — `v0.1.6` 发布复核（2026-12-12，D-085）**：负责人确认验收通过。复跑安装、依赖及许可证审计、类型检查、lint、350 项测试、匿名联网测试、构建、构建扫描与隔离 Chrome E2E 均通过。两次打包与已验收候选版逐字节一致，凭据与权限审计未发现异常。详见 `scripts/phase14-v0.1.6-release-evidence.md`。
 
+- [x] **Phase 14 — `v0.1.6` 远端发布验收（2026-12-12，D-085）完成**：
+  - 版本提交 `b57bf4b` 已正常推送。Quality `48978812975` 与 CodeQL `48978812777` 通过，三个检查任务均无 annotations。Dependabot #45–47 自动标记为 fixed，三类安全告警均为 0。
+  - 注释 tag `v0.1.6` 指向版本提交。[公开 Release](https://github.com/CC667-space/GitHelper-CN/releases/tag/v0.1.6) 为 latest，仅含 ZIP 和 SHA-256 两项资产。匿名下载均返回 HTTP 200，大小及哈希与本地一致。
+
 ## 下一任务
 
-**普通 Push 后复核版本提交的 Quality、CodeQL 与安全告警，再创建注释 tag、公开发布并核验两项资产。**
+**等待后续真实使用反馈。后续版本、Chrome Web Store 或其他发布渠道仍需独立确认。**
 
 ## 已登记的后续优化
 
@@ -435,7 +439,7 @@
 | 11 测试 + 打包 + MVP 验收                 | ✅ 已完成，v1 MVP 达标           |
 | 12 Provider 目录扩展 + 受限 custom 端点   | ✅ 已完成自动验收                |
 | 13 GitHub 公开开源发布                    | ✅ 已完成                        |
-| 14 GitHub Release 加固与发布              | ✅ `v0.1.6` 本地候选版已通过验证 |
+| 14 GitHub Release 加固与发布              | ✅ `v0.1.6` 已发布并完成远程核验 |
 
 ## 待处理的强制确认节点
 
@@ -460,7 +464,7 @@
 
 ## 阻塞
 
-本地复核无阻塞。远端验收待执行；Chrome Web Store 继续暂停。
+当前无阻塞。`v0.1.6` 远端验收完成；Chrome Web Store 继续暂停。
 
 ## 变更记录
 
@@ -538,3 +542,4 @@
 - 2026-11-08：注释 tag `v0.1.5` 指向 `a8395b7`；公开 latest Release `438157655` 仅含 ZIP/SHA-256 两项资产且 digest 与本地一致，Dependabot、Code scanning、Secret scanning 的 open 告警均为 0。Chrome Web Store 继续暂停。
 - 2026-12-12：完成 D-084 本地维护和确定性候选包验证；未 Push、打 tag 或发布。
 - 2026-12-12：负责人确认本地验收通过，授权按既有流程发布 `v0.1.6`（D-085）。
+- 2026-12-12：完成 `v0.1.6` GitHub Release 与匿名下载校验；Release ID `479491507`，版本提交 `b57bf4b`。
