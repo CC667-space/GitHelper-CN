@@ -203,6 +203,45 @@ describe.each(factories)('$id adapter', ({ id, endpoint, model, create }) => {
 });
 
 describe('Provider-specific behavior', () => {
+  it.each(['gpt-6.1-sol', 'gpt-6.2-sol', 'gpt-6.3-astra', 'gpt-6.1-terra', 'gpt-6-luna'])(
+    '%s 的探针省略采样值并使用可用的低推理档，不改普通请求的推理档',
+    async (model) => {
+      const transport: ProviderTransport = {
+        request: vi.fn(async () => Response.json({ choices: [{ message: { content: 'OK' } }] })),
+      };
+      const provider = new OpenAIProvider(transport);
+      await provider.chat({ ...request('probe:text:test', model), maxTokens: 16, temperature: 0 });
+      await provider.chat({ ...request('analysis', model), temperature: 0.1 });
+      const [probe, normal] = vi
+        .mocked(transport.request)
+        .mock.calls.map((call) => JSON.parse(String(call[2].body)));
+      expect(probe).not.toHaveProperty('temperature');
+      expect(probe).toMatchObject({
+        reasoning_effort: model === 'gpt-6-luna' || model === 'gpt-6.1-terra' ? 'none' : 'low',
+        max_completion_tokens: 16,
+      });
+      expect(normal).not.toHaveProperty('temperature');
+      expect(normal).not.toHaveProperty('reasoning_effort');
+    },
+  );
+
+  it('Claude 兼容层不发送采样值或 json_object，保留 JSON 提示与预算', async () => {
+    const transport: ProviderTransport = {
+      request: vi.fn(async () => Response.json({ choices: [{ message: { content: '{}' } }] })),
+    };
+    const provider = new AnthropicProvider(transport);
+    await provider.chat({
+      ...request('analysis', 'claude-sonnet-5'),
+      temperature: 0.1,
+      maxTokens: 350,
+      responseFormat: { type: 'json_object' },
+    });
+    const body = JSON.parse(String(vi.mocked(transport.request).mock.calls[0]![2].body));
+    expect(body).toMatchObject({ model: 'claude-sonnet-5', max_tokens: 350 });
+    expect(body).not.toHaveProperty('temperature');
+    expect(body).not.toHaveProperty('response_format');
+  });
+
   it('Kimi K3 系列省略固定采样参数，避免运行时温度覆盖导致请求被拒绝', async () => {
     const transport: ProviderTransport = {
       request: vi.fn(
@@ -226,6 +265,12 @@ describe('Provider-specific behavior', () => {
     const [, , init] = vi.mocked(transport.request).mock.calls[0]!;
     const body = JSON.parse(String(init.body)) as Record<string, unknown>;
     expect(body).not.toHaveProperty('temperature');
+    expect(body).not.toHaveProperty('reasoning_effort');
+    for (const model of ['kimi-k3.1-pro', 'kimi-k3.1-pro-highspeed']) {
+      await provider.chat(request('probe:text:test', model));
+      const last = vi.mocked(transport.request).mock.calls.at(-1)!;
+      expect(JSON.parse(String(last[2].body))).toMatchObject({ reasoning_effort: 'low' });
+    }
   });
 
   it('OpenAI 使用当前 Chat Completions 的 max_completion_tokens 参数', async () => {

@@ -6,7 +6,7 @@
 
 ## 当前阶段
 
-**Phase 14 — GitHub Release `v0.1.5` 已发布并完成远程资产核验。Chrome Web Store 继续暂停。**
+**Phase 14 — `0.1.6` 本地维护候选版已完成（D-084），未 Push、打 tag 或发布。公开版仍为 `v0.1.5`。Chrome Web Store 继续暂停。**
 
 ## 已完成
 
@@ -399,9 +399,16 @@
   - 注释 tag `v0.1.5` 解引用到 `a8395b7`；公开 Release `438157655` 为 latest、非 draft/prerelease，仅含 ZIP 208,287 bytes 与校验文件 97 bytes，两项 digest 均与本地一致：`https://github.com/CC667-space/GitHelper-CN/releases/tag/v0.1.5`
   - 发布前 GitHub API 复核 Dependabot、Code scanning、Secret scanning 的 open 告警均为 0；完整证据见 `scripts/phase14-v0.1.5-release-evidence.md`
 
+- [x] **Phase 14 — 依赖、模型候选和探针维护（2026-12-12，D-084）完成**：
+  - 更新 pnpm、Vite、React 构建插件、ESLint、typescript-eslint 和 Tailwind；锁定 cross-spawn 7.1.2、minimatch 11.0.12、css-what 8.1.0。冻结安装成功，完整审计 387 项、生产审计 110 项均为 0 告警；许可证清单无差异。
+  - 更新 OpenRouter、OpenAI、Claude、Gemini、Qwen、GLM、Kimi 候选，保留低价和手填路线。按用户要求跳过 SiliconFlow 专项处理。未读取真实 Key 或调用真实 Provider，未扩大权限。
+  - 复现并修复拒答、错误颜色、截断、错误工具及 Claude 结构化输出误判。备用模型不能替换设置或替所选型号通过验证；修订号或模型变化时丢弃过期结果。旧版文本按绑定保留，旧版视觉仅在需要时重测。
+  - Node 24.24.0 / pnpm 11.29.1：typecheck、lint、format、Vitest 60 文件 350 项通过，默认跳过的匿名 GitHub live 单独 1/1 通过；build 437 modules、构建扫描、隔离 Chrome 149 E2E 通过，页面错误与 Provider 请求均为 0。
+  - 本地两次构建打包均为 20 条目、208,926 bytes，SHA-256 `9d06c10b376e153bc99f6ee223d1e76581105e5bf85eff3459a261259a4bb1ce`。对比 v0.1.5 权限、Host 与最低 Chrome 版本不变；生产源码、新增行、dist 与 ZIP 的凭据形态扫描未见命中。
+
 ## 下一任务
 
-**等待后续真实使用反馈。后续版本、Chrome Web Store 或其他发布渠道仍需独立确认。**
+**按需在本机复测常用文本/视觉服务，尤其是旧版的视觉记录；已保存的 Key 无需重填。Push、远端告警复核与正式发布待独立授权。**
 
 ## 已登记的后续优化
 
@@ -426,7 +433,7 @@
 | 11 测试 + 打包 + MVP 验收                 | ✅ 已完成，v1 MVP 达标           |
 | 12 Provider 目录扩展 + 受限 custom 端点   | ✅ 已完成自动验收                |
 | 13 GitHub 公开开源发布                    | ✅ 已完成                        |
-| 14 GitHub Release 加固与发布              | ✅ `v0.1.5` 已发布并完成远程核验 |
+| 14 GitHub Release 加固与发布              | ✅ `v0.1.6` 本地候选版已通过验证 |
 
 ## 待处理的强制确认节点
 
@@ -450,7 +457,7 @@
 
 ## 阻塞
 
-当前无阻塞。GitHub Release `v0.1.5` 已发布并完成资产、CI 与安全告警核验；Chrome Web Store 上架继续暂停。
+本地维护无阻塞。未以模拟测试代替真实模型验收，未修改远端告警状态。Chrome Web Store 继续暂停。
 
 ## 变更记录
 
@@ -526,3 +533,4 @@
 - 2026-11-07：完成 D-082 本地维护；依赖公告清零，Anthropic/SiliconFlow/GLM/Kimi/Grok 候选按当前/低价策略更新，Kimi 固定采样请求兼容落地；328 项常规测试与完整静态/构建/安全/E2E 门禁通过。未读取真实 Key，未 Push、未创建 tag 或 Release。
 - 2026-11-08：项目负责人授权发布 `v0.1.5`；版本提交 Push 后首次 Quality 精确暴露 pnpm 双版本来源冲突，删除 workflow 的重复旧版本并增加回归断言，修复提交 `a8395b7` 的 Quality/CodeQL 均通过。
 - 2026-11-08：注释 tag `v0.1.5` 指向 `a8395b7`；公开 latest Release `438157655` 仅含 ZIP/SHA-256 两项资产且 digest 与本地一致，Dependabot、Code scanning、Secret scanning 的 open 告警均为 0。Chrome Web Store 继续暂停。
+- 2026-12-12：完成 D-084 本地维护和确定性候选包验证；未 Push、打 tag 或发布。

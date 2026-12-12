@@ -2,7 +2,7 @@
 
 面向中文 GitHub 新手的本地 Chrome Side Panel AI 助手。它在公开 GitHub 页面旁提供中文问答、页面内容提问、自然语言搜索和仓库速览，帮助用户理解项目；不会替用户执行 GitHub 写操作。
 
-> 当前版本：`0.1.5`。Chrome Web Store 上架仍暂停；GitHub Release 提供可下载 ZIP，解压后通过 Chrome 开发者模式加载。
+> 公开安装版：`0.1.5`；当前源码：`0.1.6` 候选版，尚未发布。Chrome Web Store 上架仍暂停；GitHub Release 提供可下载 ZIP，解压后通过 Chrome 开发者模式加载。
 
 ## 快速上手：安装 GitHub Release
 
@@ -84,9 +84,11 @@ API Key 由用户自行向 Provider 获取，可能产生 Provider 侧费用。�
 4. 打开 `chrome://extensions/`，在 GitHelper-CN 卡片点击“重新加载”。
 5. 打开一个 GitHub 页面，确认设置和会话仍符合预期。
 
-`v0.1.5` 发布 2026-11-07 完成的兼容维护：Anthropic、SiliconFlow、GLM、Kimi 与 Grok 的便捷候选按“加入当前型号、保留低价路线”刷新，Kimi 请求兼容固定采样参数，并清除当前依赖安全公告。升级不会覆盖已保存的 Model ID，也不会读取、迁移或删除已保存 Key；若候选不适用于你的账号，可继续手填实际可用的 Model ID。
+**从 v0.1.5 升级到当前源码版**：不会覆盖已保存的 Model ID，也不需要重填 Key。若 Key、模型和自定 URL 没变，已验证的文本问答可继续使用。
 
-只有实际修改 Key、Model ID 或 custom URL 时，对应旧探针状态才会失效；仅升级扩展无需强制重测未变化的 Provider。模型候选仍只是便捷预设，最终可用性以账号权限和“测试 Key 与模型”结果为准。
+如需让 AI 看截图，请到扩展设置的「视觉 Model」卡片，检查选中的模型，点击一次「测试 Key 与模型」。旧版只检查是否收到了回复，新版会核对样图颜色。测试可能产生少量费用；仅使用文本时可跳过。备用模型通过不会替换你的选择。
+
+候选列表不是账号可用性保证。找不到旧型号时，仍可选「自行填写 Model ID」。修改 Key、Model ID 或 custom URL 会使对应服务的旧探针失效。
 
 从 `v0.1.1` 或更早版本升级时，`v0.1.2` 引入的探针新鲜度校验仍会使旧探针状态显示为“未验证”；已保存 Key 不会被删除，可在 Options 对相应 Provider 重新点击一次“测试 Key 与模型”。
 

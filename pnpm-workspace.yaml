@@ -1,5 +1,6 @@
 overrides:
   brace-expansion: 5.0.12
-  minimatch: 11.0.1
+  minimatch: 11.0.12
+  'css-select@5.2.2>css-what': 8.1.0
   source-map-js: 1.2.2
   undici: 7.30.1

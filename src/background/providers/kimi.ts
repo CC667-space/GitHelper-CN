@@ -22,6 +22,12 @@ export class KimiProvider extends OpenAICompatibleProvider {
   ): Record<string, unknown> {
     const body = super.buildRequestBody(request, stream);
     delete body.temperature;
+    if (
+      request.requestId.startsWith('probe:') &&
+      /^kimi-k3\.1-pro(?:-highspeed)?$/u.test(request.model)
+    ) {
+      body.reasoning_effort = 'low';
+    }
     return body;
   }
 }

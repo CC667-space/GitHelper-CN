@@ -146,6 +146,12 @@ const UNPROBED_CAPABILITIES: ProviderCapabilities = {
   errorResponseFormat: 'custom',
 };
 
+function checkProbeFinish(request: ProviderChatRequest, choice?: OpenAIChoice): void {
+  if (request.requestId.startsWith('probe:') && choice?.finish_reason === 'length') {
+    throw new ProviderError('INVALID_RESPONSE', '探针输出已达长度上限，被截断；这不代表 Key 无效');
+  }
+}
+
 function parseToolCalls(
   toolCalls: Array<{ function?: { name?: string; arguments?: string } }> | undefined,
 ): ToolCall[] | undefined {
@@ -249,6 +255,7 @@ export abstract class OpenAICompatibleProvider implements Provider {
         throw this.streamError(parsed.error);
       }
       const choice = parsed.choices?.[0];
+      checkProbeFinish(request, choice);
       if (!choice?.message) {
         throw new ProviderError('INVALID_RESPONSE', `${this.label} 返回缺少 message`);
       }
@@ -309,6 +316,7 @@ export abstract class OpenAICompatibleProvider implements Provider {
             throw this.streamError(parsed.error);
           }
           const choice = parsed.choices?.[0];
+          checkProbeFinish(request, choice);
           const usage = parseUsage(parsed.usage);
           const toolCalls = parseToolCalls(choice?.delta?.tool_calls);
           const delta = choice?.delta?.content ?? undefined;

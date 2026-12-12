@@ -8,7 +8,7 @@ import {
 
 describe('Provider catalog', () => {
   it('暴露十家常用内置服务、一个受限 custom，并把 UUAPI 标记为 legacy', () => {
-    expect(PROVIDER_CATALOG_VERIFIED_AT).toBe('2026-11-07');
+    expect(PROVIDER_CATALOG_VERIFIED_AT).toBe('2026-12-12');
     expect(PROVIDER_CATALOG.map((provider) => provider.id)).toEqual([
       'deepseek',
       'openrouter',
@@ -34,8 +34,22 @@ describe('Provider catalog', () => {
       defaultVisionModel: 'gpt-6.1-sol',
       intermediary: false,
       modelSuggestions: {
-        text: ['gpt-6-astra', 'gpt-6.1-sol', 'gpt-6-luna'],
-        vision: ['gpt-6-astra', 'gpt-6.1-sol', 'gpt-6-luna'],
+        text: [
+          'gpt-6.3-astra',
+          'gpt-6.2-sol',
+          'gpt-6.1-terra',
+          'gpt-6-astra',
+          'gpt-6.1-sol',
+          'gpt-6-luna',
+        ],
+        vision: [
+          'gpt-6.3-astra',
+          'gpt-6.2-sol',
+          'gpt-6.1-terra',
+          'gpt-6-astra',
+          'gpt-6.1-sol',
+          'gpt-6-luna',
+        ],
       },
     });
 
@@ -46,8 +60,24 @@ describe('Provider catalog', () => {
       defaultTextModel: 'claude-sonnet-5',
       defaultVisionModel: 'claude-sonnet-5',
       modelSuggestions: {
-        text: ['claude-sonnet-5', 'claude-fable-5', 'claude-haiku-4-5-20251001'],
-        vision: ['claude-sonnet-5', 'claude-fable-5', 'claude-haiku-4-5-20251001'],
+        text: [
+          'claude-sonnet-5-5',
+          'claude-haiku-5-5',
+          'claude-opus-5-5',
+          'claude-fable-5-2',
+          'claude-sonnet-5',
+          'claude-fable-5',
+          'claude-haiku-4-5-20251001',
+        ],
+        vision: [
+          'claude-sonnet-5-5',
+          'claude-haiku-5-5',
+          'claude-opus-5-5',
+          'claude-fable-5-2',
+          'claude-sonnet-5',
+          'claude-fable-5',
+          'claude-haiku-4-5-20251001',
+        ],
       },
       hostPermission: 'optional',
     });
@@ -57,8 +87,20 @@ describe('Provider catalog', () => {
       defaultTextModel: 'gemini-3.8-flash',
       defaultVisionModel: 'gemini-3.8-flash',
       modelSuggestions: {
-        text: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite'],
-        vision: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite'],
+        text: [
+          'gemini-4-hydrogen',
+          'gemini-4-neon',
+          'gemini-4-carbon',
+          'gemini-3.8-flash',
+          'gemini-3.5-flash-lite',
+        ],
+        vision: [
+          'gemini-4-hydrogen',
+          'gemini-4-neon',
+          'gemini-4-carbon',
+          'gemini-3.8-flash',
+          'gemini-3.5-flash-lite',
+        ],
       },
     });
     expect(providerCatalogEntry('qwen')).toMatchObject({
@@ -67,8 +109,15 @@ describe('Provider catalog', () => {
       defaultTextModel: 'qwen3.8-flash',
       defaultVisionModel: 'qwen3.8-flash',
       modelSuggestions: {
-        text: ['qwen3.8-max', 'qwen3.8-flash', 'qwen3.7-plus'],
-        vision: ['qwen3.8-max', 'qwen3.8-flash', 'qwen3.7-plus', 'qwen3.8-omni-flash'],
+        text: ['qwen4-max', 'qwen4-35b-a3b', 'qwen3.8-max', 'qwen3.8-flash', 'qwen3.7-plus'],
+        vision: [
+          'qwen4-max',
+          'qwen4-35b-a3b',
+          'qwen3.8-max',
+          'qwen3.8-flash',
+          'qwen3.7-plus',
+          'qwen3.8-omni-flash',
+        ],
       },
     });
     expect(providerCatalogEntry('siliconflow')).toMatchObject({
@@ -99,8 +148,8 @@ describe('Provider catalog', () => {
       defaultTextModel: 'glm-5.3-flash',
       defaultVisionModel: 'glm-5.3-flash',
       modelSuggestions: {
-        text: ['glm-5.3', 'glm-5.3-flash', 'glm-4.7-flash'],
-        vision: ['glm-5.3-flash', 'glm-5v-turbo', 'glm-4.6v-flash'],
+        text: ['glm-5.4', 'glm-5.3', 'glm-5.3-flash', 'glm-4.7-flash'],
+        vision: ['glm-5.4', 'glm-5.3-flash', 'glm-5v-turbo', 'glm-4.6v-flash'],
       },
     });
     expect(providerCatalogEntry('kimi')).toMatchObject({
@@ -108,8 +157,16 @@ describe('Provider catalog', () => {
       defaultTextModel: 'kimi-k3.1-pro',
       defaultVisionModel: 'kimi-k3.1-pro',
       modelSuggestions: {
-        text: ['kimi-k3.1-pro', 'kimi-k3'],
-        vision: ['kimi-k3.1-pro', 'kimi-k3'],
+        text: ['kimi-k3.1-pro', 'kimi-k3.1-pro-highspeed', 'kimi-k3'],
+        vision: ['kimi-k3.1-pro', 'kimi-k3.1-pro-highspeed', 'kimi-k3'],
+      },
+    });
+    expect(providerCatalogEntry('openrouter')).toMatchObject({
+      defaultTextModel: '~openai/gpt-sol-latest',
+      defaultVisionModel: 'openrouter/free',
+      modelSuggestions: {
+        text: ['openrouter/auto', 'openrouter/free', '~openai/gpt-sol-latest'],
+        vision: ['openrouter/free', '~openai/gpt-sol-latest', '~google/gemini-flash-latest'],
       },
     });
     expect(providerCatalogEntry('grok').apiHost).toBe('https://api.x.ai');

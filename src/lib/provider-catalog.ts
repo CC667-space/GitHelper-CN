@@ -16,7 +16,7 @@ export const PROVIDER_IDS = [
 ] as const;
 export type ProviderId = (typeof PROVIDER_IDS)[number];
 export const providerIdSchema = z.enum(PROVIDER_IDS);
-export const PROVIDER_CATALOG_VERIFIED_AT = '2026-11-07';
+export const PROVIDER_CATALOG_VERIFIED_AT = '2026-12-12';
 
 export interface ProviderCatalogEntry {
   id: ProviderId;
@@ -63,11 +63,11 @@ export const PROVIDER_CATALOG: readonly ProviderCatalogEntry[] = [
     visibility: 'common',
     supportsVisionSelection: true,
     intermediary: true,
-    defaultTextModel: '~openai/gpt-latest',
+    defaultTextModel: '~openai/gpt-sol-latest',
     defaultVisionModel: 'openrouter/free',
     modelSuggestions: {
-      text: ['openrouter/auto', 'openrouter/free', '~openai/gpt-latest'],
-      vision: ['openrouter/free', '~openai/gpt-latest', '~google/gemini-flash-latest'],
+      text: ['openrouter/auto', 'openrouter/free', '~openai/gpt-sol-latest'],
+      vision: ['openrouter/free', '~openai/gpt-sol-latest', '~google/gemini-flash-latest'],
     },
   },
   {
@@ -83,8 +83,22 @@ export const PROVIDER_CATALOG: readonly ProviderCatalogEntry[] = [
     defaultTextModel: 'gpt-6.1-sol',
     defaultVisionModel: 'gpt-6.1-sol',
     modelSuggestions: {
-      text: ['gpt-6-astra', 'gpt-6.1-sol', 'gpt-6-luna'],
-      vision: ['gpt-6-astra', 'gpt-6.1-sol', 'gpt-6-luna'],
+      text: [
+        'gpt-6.3-astra',
+        'gpt-6.2-sol',
+        'gpt-6.1-terra',
+        'gpt-6-astra',
+        'gpt-6.1-sol',
+        'gpt-6-luna',
+      ],
+      vision: [
+        'gpt-6.3-astra',
+        'gpt-6.2-sol',
+        'gpt-6.1-terra',
+        'gpt-6-astra',
+        'gpt-6.1-sol',
+        'gpt-6-luna',
+      ],
     },
     connectionNote: '需要 OpenAI API Key；ChatGPT 登录或订阅不能代替 API Key。',
   },
@@ -101,8 +115,24 @@ export const PROVIDER_CATALOG: readonly ProviderCatalogEntry[] = [
     defaultTextModel: 'claude-sonnet-5',
     defaultVisionModel: 'claude-sonnet-5',
     modelSuggestions: {
-      text: ['claude-sonnet-5', 'claude-fable-5', 'claude-haiku-4-5-20251001'],
-      vision: ['claude-sonnet-5', 'claude-fable-5', 'claude-haiku-4-5-20251001'],
+      text: [
+        'claude-sonnet-5-5',
+        'claude-haiku-5-5',
+        'claude-opus-5-5',
+        'claude-fable-5-2',
+        'claude-sonnet-5',
+        'claude-fable-5',
+        'claude-haiku-4-5-20251001',
+      ],
+      vision: [
+        'claude-sonnet-5-5',
+        'claude-haiku-5-5',
+        'claude-opus-5-5',
+        'claude-fable-5-2',
+        'claude-sonnet-5',
+        'claude-fable-5',
+        'claude-haiku-4-5-20251001',
+      ],
     },
     connectionNote: '当前使用 Anthropic 官方 OpenAI 兼容层；高级原生能力不在本版本范围内。',
   },
@@ -118,8 +148,20 @@ export const PROVIDER_CATALOG: readonly ProviderCatalogEntry[] = [
     defaultTextModel: 'gemini-3.8-flash',
     defaultVisionModel: 'gemini-3.8-flash',
     modelSuggestions: {
-      text: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite'],
-      vision: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash-lite'],
+      text: [
+        'gemini-4-hydrogen',
+        'gemini-4-neon',
+        'gemini-4-carbon',
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite',
+      ],
+      vision: [
+        'gemini-4-hydrogen',
+        'gemini-4-neon',
+        'gemini-4-carbon',
+        'gemini-3.8-flash',
+        'gemini-3.5-flash-lite',
+      ],
     },
     connectionNote: '当前使用 Google 官方 OpenAI 兼容接口。',
   },
@@ -135,8 +177,15 @@ export const PROVIDER_CATALOG: readonly ProviderCatalogEntry[] = [
     defaultTextModel: 'qwen3.8-flash',
     defaultVisionModel: 'qwen3.8-flash',
     modelSuggestions: {
-      text: ['qwen3.8-max', 'qwen3.8-flash', 'qwen3.7-plus'],
-      vision: ['qwen3.8-max', 'qwen3.8-flash', 'qwen3.7-plus', 'qwen3.8-omni-flash'],
+      text: ['qwen4-max', 'qwen4-35b-a3b', 'qwen3.8-max', 'qwen3.8-flash', 'qwen3.7-plus'],
+      vision: [
+        'qwen4-max',
+        'qwen4-35b-a3b',
+        'qwen3.8-max',
+        'qwen3.8-flash',
+        'qwen3.7-plus',
+        'qwen3.8-omni-flash',
+      ],
     },
     connectionNote: '使用只需 API Key 的百炼共享端点；模型 ID 可按账号可用范围修改。',
   },
@@ -169,8 +218,8 @@ export const PROVIDER_CATALOG: readonly ProviderCatalogEntry[] = [
     defaultTextModel: 'glm-5.3-flash',
     defaultVisionModel: 'glm-5.3-flash',
     modelSuggestions: {
-      text: ['glm-5.3', 'glm-5.3-flash', 'glm-4.7-flash'],
-      vision: ['glm-5.3-flash', 'glm-5v-turbo', 'glm-4.6v-flash'],
+      text: ['glm-5.4', 'glm-5.3', 'glm-5.3-flash', 'glm-4.7-flash'],
+      vision: ['glm-5.4', 'glm-5.3-flash', 'glm-5v-turbo', 'glm-4.6v-flash'],
     },
   },
   {
@@ -185,8 +234,8 @@ export const PROVIDER_CATALOG: readonly ProviderCatalogEntry[] = [
     defaultTextModel: 'kimi-k3.1-pro',
     defaultVisionModel: 'kimi-k3.1-pro',
     modelSuggestions: {
-      text: ['kimi-k3.1-pro', 'kimi-k3'],
-      vision: ['kimi-k3.1-pro', 'kimi-k3'],
+      text: ['kimi-k3.1-pro', 'kimi-k3.1-pro-highspeed', 'kimi-k3'],
+      vision: ['kimi-k3.1-pro', 'kimi-k3.1-pro-highspeed', 'kimi-k3'],
     },
   },
   {

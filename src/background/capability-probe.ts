@@ -51,6 +51,17 @@ function request(
   };
 }
 
+function confirmsOk(content: string): boolean {
+  return /^ok[。.!！]?$/iu.test(content.trim());
+}
+
+function confirmsRed(answer: string): boolean {
+  return (
+    /^(?:(?:图片(?:中)?|图中|颜色)(?:的颜色)?[是为])?红色?[。.!！]?$/u.test(answer) ||
+    /^(?:(?:the (?:image|color)|it) is )?red[。.!！]?$/iu.test(answer)
+  );
+}
+
 export async function runCapabilityProbe(
   provider: Provider,
   options: CapabilityProbeOptions,
@@ -71,11 +82,11 @@ export async function runCapabilityProbe(
     ? models.find((model) => model.id === options.visionModel)
     : undefined;
   const shouldSelectVisionModel =
-    !options.visionModel ||
-    (configuredVisionMetadata !== undefined &&
-      !configuredVisionMetadata.inputModalities?.includes('image'));
+    configuredVisionMetadata?.inputModalities?.includes('image') === false;
   const selectedVisionModel = shouldSelectVisionModel
-    ? (models.find((model) => model.inputModalities?.includes('image'))?.id ?? options.visionModel)
+    ? (options.fallbackVisionModel ??
+      models.find((model) => model.inputModalities?.includes('image'))?.id ??
+      options.visionModel)
     : options.visionModel;
 
   let text = false;
@@ -84,9 +95,9 @@ export async function runCapabilityProbe(
     const response = await provider.chat(
       request(`probe:text:${crypto.randomUUID()}`, options.textModel, '只回复 OK'),
     );
-    text = response.content.length > 0;
+    text = confirmsOk(response.content);
     usage = response.usage !== undefined;
-    checks.text = { passed: text };
+    checks.text = text ? { passed: true } : { passed: false, detail: '文本探针未收到预期的 OK' };
     checks.usage = { passed: usage };
   } catch (error: unknown) {
     checks.text = { passed: false, detail: error instanceof Error ? error.message : String(error) };
@@ -99,7 +110,8 @@ export async function runCapabilityProbe(
         request(`probe:stream:${crypto.randomUUID()}`, options.textModel, '只回复 OK'),
       ),
     );
-    streaming = chunks.some((chunk) => Boolean(chunk.delta)) && chunks.some((chunk) => chunk.done);
+    streaming =
+      confirmsOk(chunks.map((chunk) => chunk.delta).join('')) && chunks.some((chunk) => chunk.done);
     checks.streaming = { passed: streaming };
   } catch (error: unknown) {
     checks.streaming = {
@@ -134,13 +146,22 @@ export async function runCapabilityProbe(
     const tryVisionModel = async (model: string): Promise<{ passed: boolean; detail: string }> => {
       try {
         const response = await provider.chat(
-          request(`probe:vision:${crypto.randomUUID()}`, model, '图片中是什么颜色？', {
-            images: [options.sampleImageDataUrl!],
-          }),
+          request(
+            `probe:vision:${crypto.randomUUID()}`,
+            model,
+            '图片是什么颜色？只回复一个颜色名称。',
+            {
+              images: [options.sampleImageDataUrl!],
+            },
+          ),
         );
-        return response.content.length > 0
+        const answer = response.content.trim();
+        return confirmsRed(answer)
           ? { passed: true, detail: `模型 ${model} 视觉请求通过` }
-          : { passed: false, detail: `模型 ${model} 返回空内容` };
+          : {
+              passed: false,
+              detail: `模型 ${model} ${answer ? '未正确识别样图颜色' : '返回空内容'}`,
+            };
       } catch (error: unknown) {
         return {
           passed: false,
@@ -189,7 +210,10 @@ export async function runCapabilityProbe(
         ],
       }),
     );
-    toolCalls = Boolean(response.toolCalls?.length);
+    toolCalls =
+      response.toolCalls?.some(
+        (call) => call.name === 'echo' && typeof call.args.text === 'string',
+      ) ?? false;
     checks.toolCalls = { passed: toolCalls };
   } catch (error: unknown) {
     checks.toolCalls = {
@@ -201,7 +225,7 @@ export async function runCapabilityProbe(
   let structuredOutput = false;
   try {
     const response = await provider.chat(
-      request(`probe:json:${crypto.randomUUID()}`, options.textModel, '返回 {"ok":true}', {
+      request(`probe:json:${crypto.randomUUID()}`, options.textModel, '返回 JSON：{"ok":true}', {
         responseFormat: { type: 'json_object' },
       }),
     );

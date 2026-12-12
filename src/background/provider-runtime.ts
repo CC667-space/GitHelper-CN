@@ -56,6 +56,7 @@ interface ProbeBinding {
 interface StoredProbeResult {
   summary: CapabilityProbeSummary;
   binding: ProbeBinding;
+  visionVerification?: 'red-v1';
 }
 
 interface ProbeStorage {
@@ -567,63 +568,51 @@ export class ProviderRuntime {
       ? PROVIDER_CATALOG.filter((catalog) => catalog.id === providerId)
       : PROVIDER_CATALOG;
     for (const catalog of catalogs) {
-      if (!(await getCredentialRevision(catalog.id))) {
+      const setting = settings.providers[catalog.id];
+      const binding = await this.createProbeBinding(catalog.id, setting);
+      if (!binding) {
         delete stored.results[catalog.id];
         this.manager.clearProbe(catalog.id);
         continue;
       }
       const provider = this.providers.get(catalog.id)!;
-      let setting = settings.providers[catalog.id];
       if (!setting?.textModel) {
-        try {
-          const models = await provider.listModels();
-          const textModel = models[0]?.id ?? '';
-          const visionModel =
-            models.find((model) => model.inputModalities?.includes('image'))?.id ??
-            setting?.visionModel;
-          setting = { textModel, visionModel };
-          if (textModel) {
-            await providerSettingsStore().writeProvider(catalog.id, setting);
-          }
-        } catch {
-          // 下面统一记录为缺少 model；不把模型列表失败伪装成可用能力。
-        }
-      }
-      if (!setting?.textModel) {
-        this.manager.disable(catalog.id, '未配置文本模型 ID，且 /models 未返回可自动选择的型号');
+        delete stored.results[catalog.id];
+        this.manager.clearProbe(catalog.id);
+        this.manager.disable(catalog.id, '请先配置文本模型 ID');
         continue;
       }
       try {
         const report = await runCapabilityProbe(provider, {
           textModel: setting.textModel,
           visionModel: setting.visionModel,
-          fallbackVisionModel: catalog.defaultVisionModel,
+          fallbackVisionModel: catalog.defaultVisionModel || setting.visionModel,
           sampleImageDataUrl:
             provider.capabilities.imageInputFormat === 'none' ? undefined : SAMPLE_RED_PIXEL,
         });
-        reports.push(report);
-        this.manager.setProbeResult(report.summary);
-        if (
-          report.summary.vision &&
-          report.selectedModels.visionModel &&
-          report.selectedModels.visionModel !== setting.visionModel
-        ) {
-          await providerSettingsStore().writeProvider(catalog.id, {
-            ...setting,
-            visionModel: report.selectedModels.visionModel,
-          });
-          setting = {
-            ...setting,
-            visionModel: report.selectedModels.visionModel,
-          };
+        if (report.summary.vision && report.selectedModels.visionModel !== setting.visionModel) {
+          const detail = `仅备用模型 ${report.selectedModels.visionModel} 通过视觉测试。未更改当前设置，如需使用请手动选择后重新测试。`;
+          report.summary.vision = false;
+          report.summary.visionFailureReason = detail;
+          report.capabilities.supportsVision = false;
+          report.checks.vision = { passed: false, detail };
         }
-        const binding = await this.createProbeBinding(catalog.id, setting);
-        if (binding) {
-          stored.results[catalog.id] = { summary: report.summary, binding };
-        } else {
+        const current = await this.createProbeBinding(
+          catalog.id,
+          (await providerSettingsStore().read()).providers[catalog.id],
+        );
+        if (!current || !sameProbeBinding(binding, current)) {
           delete stored.results[catalog.id];
           this.manager.clearProbe(catalog.id);
+          continue;
         }
+        reports.push(report);
+        this.manager.setProbeResult(report.summary);
+        stored.results[catalog.id] = {
+          summary: report.summary,
+          binding,
+          ...(report.summary.vision ? { visionVerification: 'red-v1' } : {}),
+        };
       } catch (error: unknown) {
         const failed: CapabilityProbeSummary = {
           providerId: catalog.id,
@@ -640,13 +629,7 @@ export class ProviderRuntime {
           failureReason: error instanceof Error ? error.message : String(error),
         };
         this.manager.setProbeResult(failed);
-        const binding = await this.createProbeBinding(catalog.id, setting);
-        if (binding) {
-          stored.results[catalog.id] = { summary: failed, binding };
-        } else {
-          delete stored.results[catalog.id];
-          this.manager.clearProbe(catalog.id);
-        }
+        stored.results[catalog.id] = { summary: failed, binding };
       }
     }
     await chrome.storage.local.set({ [PROBE_STORAGE_KEY]: stored });
@@ -675,7 +658,17 @@ export class ProviderRuntime {
         expectedBinding &&
         sameProbeBinding(result.binding, expectedBinding)
       ) {
-        this.manager.setProbeResult(result.summary);
+        const summary = result.summary;
+        this.manager.setProbeResult(
+          summary.vision && result.visionVerification !== 'red-v1'
+            ? {
+                ...summary,
+                vision: false,
+                visionFailureReason:
+                  '旧版未核对样图颜色，请点击「测试 Key 与模型」重新验证视觉。文本不受影响。',
+              }
+            : summary,
+        );
       }
     }
   }

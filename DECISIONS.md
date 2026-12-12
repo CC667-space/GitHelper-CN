@@ -812,3 +812,11 @@
 - **理由**：D-082 已通过完整本地门禁，消除了当前依赖公告并使便捷模型候选与 Kimi 请求格式保持可用。复用既有确定性 ZIP、许可证、凭据审计和远端门禁，可以让公开安装版与受维护源码一致，而不扩大产品或权限边界。
 - **范围**：只发布既有 D-082 成果及其版本、文档和证据；不新增 Provider、endpoint、Chrome 权限/Host、GitHub 写功能、CRX 或 Chrome Web Store 工作，不由执行 Agent 读取真实 Key 或调用真实 Provider。
 - 状态：版本提交、CI 修复提交、远端 Quality/CodeQL、注释 tag、公开 latest Release、两项资产 digest 与三类安全告警均已核验 ｜ 2026-11-08
+
+## D-084 维护依赖、模型候选与能力探针（2026-12-12）
+
+- **依赖**：使用 pnpm 11.29.1 单一版本来源，更新开发工具与锁文件。修复 `cross-spawn`、`minimatch`、`css-what` 的公告；仅对 `css-select@5.2.2` 的子依赖覆盖 `css-what`，用 CRXJS 的实际 HTML 解析依赖做选择器验证。
+- **模型目录**：保留低价路线和手填 ID。新增 OpenAI、Anthropic、Gemini、Qwen、GLM 和 Kimi 候选；移出与 3.8 重复的 Gemini 3.7 Flash，OpenRouter 的新配置采用 `~openai/gpt-sol-latest`，保留 `openrouter/free`。不改 SiliconFlow 目录或凭据，不自动迁移旧型号。
+- **协议**：沿用 Chat Completions。GPT-6 省略采样值，跳过需要 Responses API 的工具探针；Claude 不发低温度与 `json_object`，提示返回 JSON 不算原生结构化能力。GPT-6、Kimi K3.1 Pro 系列探针降低推理强度，不提高输出预算。依据：[OpenAI](https://developers.openai.com/api/docs/guides/deployment-checklist)、[Anthropic](https://platform.claude.com/docs/en/api/openai-sdk)、[Kimi](https://platform.kimi.com/docs/intro)。
+- **原因与处理**：旧探针对答错颜色和拒答都可能报告通过。现在分别核验 OK、红色样图和 echo 工具，长度截断单独说明。备用型号成功不回写设置、不授予所选型号视觉能力。保留 Schema v2 绑定；只有新校验通过的视觉记录带 `red-v1`，旧文本结果按原绑定恢复，视觉由用户按需重测。
+- **边界**：`0.1.6` 仅是本地候选版本号，为避免覆盖 `v0.1.5` 的校验资产。未增加 Chrome 权限、Host、真实 Provider 调用或发布授权。后续 Push、tag、Release 另行确认。
