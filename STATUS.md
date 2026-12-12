@@ -6,7 +6,7 @@
 
 ## 当前阶段
 
-**Phase 14 — `0.1.6` 本地维护候选版已完成（D-084），未 Push、打 tag 或发布。公开版仍为 `v0.1.5`。Chrome Web Store 继续暂停。**
+**Phase 14 — `v0.1.6` 已获发布授权（D-085），准备远端验收。Chrome Web Store 继续暂停。**
 
 ## 已完成
 
@@ -406,9 +406,11 @@
   - Node 24.24.0 / pnpm 11.29.1：typecheck、lint、format、Vitest 60 文件 350 项通过，默认跳过的匿名 GitHub live 单独 1/1 通过；build 437 modules、构建扫描、隔离 Chrome 149 E2E 通过，页面错误与 Provider 请求均为 0。
   - 本地两次构建打包均为 20 条目、208,926 bytes，SHA-256 `9d06c10b376e153bc99f6ee223d1e76581105e5bf85eff3459a261259a4bb1ce`。对比 v0.1.5 权限、Host 与最低 Chrome 版本不变；生产源码、新增行、dist 与 ZIP 的凭据形态扫描未见命中。
 
+- [x] **Phase 14 — `v0.1.6` 发布复核（2026-12-12，D-085）**：负责人确认验收通过。复跑安装、依赖及许可证审计、类型检查、lint、350 项测试、匿名联网测试、构建、构建扫描与隔离 Chrome E2E 均通过。两次打包与已验收候选版逐字节一致，凭据与权限审计未发现异常。详见 `scripts/phase14-v0.1.6-release-evidence.md`。
+
 ## 下一任务
 
-**按需在本机复测常用文本/视觉服务，尤其是旧版的视觉记录；已保存的 Key 无需重填。Push、远端告警复核与正式发布待独立授权。**
+**普通 Push 后复核版本提交的 Quality、CodeQL 与安全告警，再创建注释 tag、公开发布并核验两项资产。**
 
 ## 已登记的后续优化
 
@@ -453,11 +455,12 @@
 - ✅ GitHub Release `v0.1.3`、既有 `origin` Push 与 tag（用户已明确授权；远程发布与资产 digest 核验完成）
 - ✅ GitHub Release `v0.1.4`、既有 `origin` Push 与 tag（用户已明确授权；远程发布与资产 digest 核验完成）
 - ✅ GitHub Release `v0.1.5`、既有 `origin` Push 与 tag（用户已明确授权；仅限 D-082 与既有发布边界）
+- ✅ GitHub Release `v0.1.6`、既有 `origin` Push 与 tag（用户已明确授权；仅限 D-084 与既有发布边界）
 - ⏸ 条件性：匿名 GitHub API 限额实测阻塞 MVP → 评估 Token（基线变更）；所有文本或所有视觉 Provider 真实探针均失败（D-031）；触及付费/权限扩大/发布/Git Remote 与 Push → 即时暂停
 
 ## 阻塞
 
-本地维护无阻塞。未以模拟测试代替真实模型验收，未修改远端告警状态。Chrome Web Store 继续暂停。
+本地复核无阻塞。远端验收待执行；Chrome Web Store 继续暂停。
 
 ## 变更记录
 
@@ -534,3 +537,4 @@
 - 2026-11-08：项目负责人授权发布 `v0.1.5`；版本提交 Push 后首次 Quality 精确暴露 pnpm 双版本来源冲突，删除 workflow 的重复旧版本并增加回归断言，修复提交 `a8395b7` 的 Quality/CodeQL 均通过。
 - 2026-11-08：注释 tag `v0.1.5` 指向 `a8395b7`；公开 latest Release `438157655` 仅含 ZIP/SHA-256 两项资产且 digest 与本地一致，Dependabot、Code scanning、Secret scanning 的 open 告警均为 0。Chrome Web Store 继续暂停。
 - 2026-12-12：完成 D-084 本地维护和确定性候选包验证；未 Push、打 tag 或发布。
+- 2026-12-12：负责人确认本地验收通过，授权按既有流程发布 `v0.1.6`（D-085）。

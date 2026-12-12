@@ -2,7 +2,7 @@
 
 面向中文 GitHub 新手的本地 Chrome Side Panel AI 助手。它在公开 GitHub 页面旁提供中文问答、页面内容提问、自然语言搜索和仓库速览，帮助用户理解项目；不会替用户执行 GitHub 写操作。
 
-> 公开安装版：`0.1.5`；当前源码：`0.1.6` 候选版，尚未发布。Chrome Web Store 上架仍暂停；GitHub Release 提供可下载 ZIP，解压后通过 Chrome 开发者模式加载。
+> 当前版本：`0.1.6`。Chrome Web Store 上架仍暂停；GitHub Release 提供可下载 ZIP，解压后通过 Chrome 开发者模式加载。
 
 ## 快速上手：安装 GitHub Release
 
@@ -12,8 +12,8 @@
 
 打开 [最新 GitHub Release](https://github.com/CC667-space/GitHelper-CN/releases/latest)，在 **Assets** 中下载：
 
-- `GitHelper-CN-v0.1.5-chrome.zip`：扩展安装包
-- `GitHelper-CN-v0.1.5-SHA256SUMS.txt`：可选的完整性校验值
+- `GitHelper-CN-v0.1.6-chrome.zip`：扩展安装包
+- `GitHelper-CN-v0.1.6-SHA256SUMS.txt`：可选的完整性校验值
 
 不要下载 GitHub 自动生成的 `Source code (zip)` 代替扩展包；源码压缩包不能直接加载为扩展。
 
@@ -22,10 +22,10 @@
 在 ZIP 所在目录打开 PowerShell：
 
 ```powershell
-Get-FileHash .\GitHelper-CN-v0.1.5-chrome.zip -Algorithm SHA256
+Get-FileHash .\GitHelper-CN-v0.1.6-chrome.zip -Algorithm SHA256
 ```
 
-输出的 Hash 应与 `GitHelper-CN-v0.1.5-SHA256SUMS.txt` 中的值一致。校验不一致时不要加载该文件，请重新从本仓库 Release 下载。
+输出的 Hash 应与 `GitHelper-CN-v0.1.6-SHA256SUMS.txt` 中的值一致。校验不一致时不要加载该文件，请重新从本仓库 Release 下载。
 
 ### 3. 解压到固定目录
 
@@ -84,7 +84,7 @@ API Key 由用户自行向 Provider 获取，可能产生 Provider 侧费用。�
 4. 打开 `chrome://extensions/`，在 GitHelper-CN 卡片点击“重新加载”。
 5. 打开一个 GitHub 页面，确认设置和会话仍符合预期。
 
-**从 v0.1.5 升级到当前源码版**：不会覆盖已保存的 Model ID，也不需要重填 Key。若 Key、模型和自定 URL 没变，已验证的文本问答可继续使用。
+**从 v0.1.5 升级到 v0.1.6**：不会覆盖已保存的 Model ID，也不需要重填 Key。若 Key、模型和自定 URL 没变，已验证的文本问答可继续使用。
 
 如需让 AI 看截图，请到扩展设置的「视觉 Model」卡片，检查选中的模型，点击一次「测试 Key 与模型」。旧版只检查是否收到了回复，新版会核对样图颜色。测试可能产生少量费用；仅使用文本时可跳过。备用模型通过不会替换你的选择。
 
@@ -155,7 +155,7 @@ pnpm package:extension
 
 - Phase 0–12：MVP、真实体验复核和 Provider 扩展已完成
 - Phase 13：公开源码与首次 GitHub Push 已完成
-- Phase 14：GitHub Release 与维护版发布已完成，当前版本见 [`v0.1.5`](https://github.com/CC667-space/GitHelper-CN/releases/tag/v0.1.5)
+- Phase 14：当前维护版见 [v0.1.6](https://github.com/CC667-space/GitHelper-CN/releases/tag/v0.1.6)
 - Chrome Web Store：明确暂停，不在 Phase 14 范围内
 
 ## License

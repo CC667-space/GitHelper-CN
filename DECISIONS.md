@@ -820,3 +820,10 @@
 - **协议**：沿用 Chat Completions。GPT-6 省略采样值，跳过需要 Responses API 的工具探针；Claude 不发低温度与 `json_object`，提示返回 JSON 不算原生结构化能力。GPT-6、Kimi K3.1 Pro 系列探针降低推理强度，不提高输出预算。依据：[OpenAI](https://developers.openai.com/api/docs/guides/deployment-checklist)、[Anthropic](https://platform.claude.com/docs/en/api/openai-sdk)、[Kimi](https://platform.kimi.com/docs/intro)。
 - **原因与处理**：旧探针对答错颜色和拒答都可能报告通过。现在分别核验 OK、红色样图和 echo 工具，长度截断单独说明。备用型号成功不回写设置、不授予所选型号视觉能力。保留 Schema v2 绑定；只有新校验通过的视觉记录带 `red-v1`，旧文本结果按原绑定恢复，视觉由用户按需重测。
 - **边界**：`0.1.6` 仅是本地候选版本号，为避免覆盖 `v0.1.5` 的校验资产。未增加 Chrome 权限、Host、真实 Provider 调用或发布授权。后续 Push、tag、Release 另行确认。
+
+## D-085 发布已验收的维护版 `v0.1.6`
+
+- **授权**：2026-12-12 项目负责人确认验收通过，授权复核、普通 Push 至既有 `origin/main`、创建注释 tag 和公开 GitHub Release。只包含 D-084 与本次发布说明及验收记录。
+- **门禁**：沿用 D-083。先通过本地测试、确定性打包与凭据审计，待版本提交的 Quality 和 CodeQL 成功后才发布。只上传 ZIP 和 SHA-256 校验文件，核对远端摘要与安全告警。
+- **边界**：不触碰已存凭据；不扩权，不涉及 Chrome Web Store 或下一版发布。
+- 状态：已授权，待远端验收 ｜ 2026-12-12
